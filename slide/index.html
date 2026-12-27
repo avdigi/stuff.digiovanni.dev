@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#058cde">
+<title>Dream Drop • Infinite Waterslide</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ride.css?v=6bfa67d">
+<link rel="preload" crossorigin as="image" href="assets/coast.png">
+<link rel="license" href="licenses.txt">
+</head>
+<body data-mode="loading">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="16" cy="8" r="6"/><path d="M12 12 3 21m3-3 3 3m0-6 2 2"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM12 14v6m-4 1h8M7 5H3q0 7 5 7m9-7h4q0 7-5 7"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M4 15v5h5"/></symbol>
+<symbol id="small" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m-5 11v-5h5M4 15h5v5"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4q0-2 2-1l14 8q2 1 0 2L7 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7m-2-7V4m0 7h7" stroke-width="3"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5M17 7l5 5-5 5"/></symbol>
+<symbol id="pace" viewBox="0 0 24 24"><path d="M12 2v20M6 8l6-6 6 6M6 16l6 6 6-6"/></symbol>
+<symbol id="cursor" viewBox="0 0 24 24"><path d="M3 3l7 18 3-8 8-3Z" fill="white"/><path d="m13 13 7 7" stroke-width="3"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 3v7H5q0-7 7-7" fill="white"/></symbol>
+<symbol id="splash" viewBox="0 0 82 94" stroke="none"><path fill="white" d="M81 72C65 65-3 60 6 44c8-15 53 14 75 28ZM72 56C51 34 20 21 32 11c12-10 24 22 40 45ZM68 81C40 81 21 74 23 86s24-1 45-5Z"/><circle fill="white" cx="10" cy="19" r="6"/><circle fill="white" cx="65" cy="8" r="4"/></symbol>
+</defs></svg>
+<main id="game">
+<canvas id="view" aria-label="First-person waterslide"></canvas>
+<div id="shade"></div><div id="hit"></div>
+<header>
+  <div id="record" class="glass"><svg><use href="#cup"/></svg><div><small>BEST TIME</small><b id="best">00:00.00</b></div></div>
+  <button class="glass" id="wallet" aria-label="Open shop"></button><div id="loot" class="glass"></div>
+  <div id="timer">00:00.00</div>
+  <nav>
+    <button class="glass" id="audio" aria-label="Mute sound" title="Sound (M)"><svg><use href="#loud"/></svg></button>
+    <button class="glass" id="full" aria-label="Fullscreen" title="Fullscreen (F)"><svg><use href="#expand"/></svg></button>
+    <button class="glass" id="pause" aria-label="Pause" title="Pause (Esc)"><svg><use href="#bars"/></svg></button>
+  </nav>
+</header>
+<h1 aria-label="Dream Drop"><svg><use href="#splash"/></svg><span data-word="DREAM">DREAM</span><span data-word="DROP">DROP</span><svg><use href="#splash"/></svg></h1>
+<div id="race" hidden></div><div id="dock">
+<button data-tab="Shop"><svg><use href="#shop"/></svg>Shop</button>
+<button data-tab="Chests"><svg><use href="#key"/></svg>Chests</button>
+<button data-tab="Daily"><svg><use href="#sun"/></svg>Daily</button>
+<button data-tab="Records"><svg><use href="#cup"/></svg>Records</button></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="panel"><div id="bar"><strong></strong><div id="balance"></div><button id="close" aria-label="Close">×</button></div><div id="tabs"></div><div id="page"></div></dialog>
+<div id="stick" hidden><i></i></div><div id="aim" hidden></div>
+<section id="results">
+<small id="reason"></small><h2>You woke up!</h2>
+<div id="score"></div><small id="newBest"></small><div id="earn"></div>
+<div class="actions"><button id="continue"></button><button id="video" hidden>Save clip</button><button id="share">Challenge</button></div>
+<div class="actions"><button id="adContinue" hidden>Watch ad to revive</button><button id="adDouble" hidden>Watch ad for 2× coins</button><button id="discard" hidden>Discard</button><button id="resend" hidden>Retry save</button></div>
+</section>
+<section id="paused"><h2>Paused</h2></section>
+<footer>
+  <button id="boost" hidden></button><button id="start"><svg><use href="#play"/></svg><span>Start run</span></button>
+  <div id="tips"><span><svg><use href="#cursor"/></svg><span id="steerTip">Move to steer</span></span><i></i><span><svg><use href="#pace"/></svg><span id="paceTip">Up or down for speed</span></span></div>
+  <div id="choices">
+    <button id="retry" title="Retry this course (R)">Retry same course</button>
+    <button id="home">Main menu</button>
+  </div>
+</footer>
+<div id="loading">DREAM DROP</div>
+</main>
+
+<script type="module" src="ride.js?v=6bfa67d"></script>
+</body></html>
