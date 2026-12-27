@@ -1,3 +1,6 @@
 [submodule "innout"]
 	path = innout
 	url = https://github.com/avdigi/innout.git
+[submodule "slide"]
+	path = slide
+	url = https://github.com/avdigi/slide.git
