@@ -1,3 +1,9 @@
 [submodule "innout"]
 	path = innout
 	url = https://github.com/avdigi/innout.git
+[submodule "fmr"]
+	path = fmr
+	url = https://github.com/avdigi/Forbidden-Memories-Fusions.git
+[submodule "signcode"]
+	path = signcode
+	url = https://github.com/avdigi/signcode-website.git
